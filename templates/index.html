@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Estoque  
+        Studio da Aprendizagem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #e0f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        h1 { color: #020202; text-align: center; margin-bottom: 20px; }
+        form { margin-bottom: 20px; text-align: center; background: #fff8c4; padding: 20px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { padding: 8px; margin: 5px; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 6px 12px; background: #0055aa; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #003f7f; }
+        table { width: 70%; border-collapse: collapse; margin-top: 20px; text-align: center; background: #fff8c4; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #0055aa; padding: 10px; }
+        th { background: #0055aa; color: white; }
+        .acoes-form { display: flex; justify-content: center; gap: 5px; }
+        .acoes-form input { width: 60px; }
+    </style>
+</head>
+<body>
+    <h1>📦 Controle de Estoque
+        <br>
+        Studio da Aprendizagem
+    </h1>
+
+    <!-- Formulário para adicionar produtos -->
+    <form method="POST" action="/adicionar">
+        <input type="text" name="produto" placeholder="Nome do produto" required>
+        <input type="number" name="quantidade" placeholder="Quantidade" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>Estoque Atual</h2>
+    <table>
+        <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+        </tr>
+        {% for produto, qtd in estoque.items() %}
+        <tr>
+            <td>{{ produto }}</td>
+            <td>{{ qtd }}</td>
+            <td>
+                <!-- Formulário para diminuir quantidade -->
+                <form method="POST" action="/diminuir/{{ produto }}" class="acoes-form">
+                    <input type="number" name="quantidade_diminuir" placeholder="Qtd" required>
+                    <button type="submit">Diminuir</button>
+                </form>
+                <!-- Formulário para excluir produto -->
+                <form method="POST" action="/excluir/{{ produto }}" class="acoes-form">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
